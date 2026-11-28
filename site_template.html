@@ -642,7 +642,10 @@ body.page-legal .intro h1 { font-size: clamp(40px, 6vw, 88px); }
   border: 1px solid var(--ink); border-radius: 18px; background: rgba(255,255,255,.35); }
 .don h3 { margin: 0; font: 400 15px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .don .amts { display: flex; flex-wrap: wrap; gap: 10px; }
-.don .amts span { border: 1px solid var(--rule); border-radius: 999px; padding: 8px 16px; font: 400 22px/1 var(--display); color: var(--ink); }
+.don .amts button { border: 1px solid var(--rule); border-radius: 999px; padding: 8px 16px; background: transparent; cursor: pointer;
+  font: 400 22px/1 var(--display); color: var(--ink); }
+.don .amts button:hover { border-color: var(--ink); }
+.don .amts button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .don p { margin: 0; color: var(--ink-soft); }
 .don .cta { align-self: flex-start; }
 .pay-note { margin: 0; font-size: 13px; color: var(--muted); }
@@ -1048,9 +1051,10 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
       <!-- 28 Nov 2026 (David chose A): one-time donations only, through Revolut; no monthly subscription -->
       <div class="don">
         <h3>Еднократно дарение</h3>
-        <div class="amts" aria-label="Предложени суми"><span>3 €</span><span>5 €</span><span>10 €</span><span>сума по избор</span></div>
+        <!-- 28 Nov 2026 (David): the amounts are buttons; the chosen one goes into the Revolut link (?amount= in cents) -->
+        <div class="amts" role="group" aria-label="Сума"><button type="button" data-eur="3" aria-pressed="false">3 €</button><button type="button" data-eur="5" aria-pressed="false">5 €</button><button type="button" data-eur="10" aria-pressed="false">10 €</button><button type="button" data-eur="" aria-pressed="true">сума по избор</button></div>
         <p>Всяка сума помага. Сайтът остава безплатен и без реклами за всички.</p>
-        <a class="cta" href="https://revolut.me/dvdtdrv" target="_blank" rel="noopener noreferrer">Дари</a>
+        <a class="cta" id="donate" href="https://revolut.me/dvdtdrv" target="_blank" rel="noopener noreferrer">Дари</a>
         <p class="pay-note">Плащането става в Revolut. Сайтът не събира данни за дарителите.</p>
       </div>
     </section>
@@ -2927,5 +2931,17 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
     const open = b.getAttribute("aria-expanded") !== "true";
     b.setAttribute("aria-expanded", String(open)); notes.hidden = !open;
   });
+})();
+// „Подкрепи": a chosen amount goes into the Revolut link, so the donor's page opens with it filled in (28 Nov 2026, David)
+(() => {
+  const don = document.getElementById("donate"), amts = document.querySelectorAll("#support .amts button");
+  if (!don || !amts.length) return;
+  const LINK = "https://revolut.me/dvdtdrv";
+  amts.forEach(b => b.addEventListener("click", () => {
+    amts.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    const eur = b.dataset.eur;
+    don.href = eur ? `${LINK}?amount=${eur * 100}&currency=EUR` : LINK;   // Revolut counts in cents
+    don.textContent = eur ? `Дари ${eur} €` : "Дари";
+  }));
 })();
 </script>

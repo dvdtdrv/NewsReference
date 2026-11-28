@@ -155,7 +155,8 @@ over http(s), not file://.
   custom domain while Cloudflare is not Active (it once redirected the whole site to a dead address).
 - Google Search Console (Domain property) and Bing are David's.
 - Support page (abonament.html, 28 Nov, David chose A): one-time donations only, a „Дари" link to his Revolut
-  (revolut.me/dvdtdrv); suggested 3/5/10 € are labels only; no monthly subscription. Legal page: „Собственост и
+  (revolut.me/dvdtdrv); the 3/5/10 € buttons put the amount into the link (?amount=<cents>&currency=EUR, tested 28 Nov);
+  no monthly subscription. Legal page: „Собственост и
   финансиране" + „Ако дарите" (Поверителност) describe it.
 
 ## Open problems
