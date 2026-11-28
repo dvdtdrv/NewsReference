@@ -154,7 +154,9 @@ over http(s), not file://.
   Always HTTPS. Custom domain set in the repo's Pages settings; the old github.io address forwards. Never remove the
   custom domain while Cloudflare is not Active (it once redirected the whole site to a dead address).
 - Google Search Console (Domain property) and Bing are David's.
-- Support page: 0,99 EUR/month promised, no payments built yet.
+- Support page (abonament.html, 28 Nov, David chose A): one-time donations only, a „Дари" link to his Revolut
+  (revolut.me/dvdtdrv); suggested 3/5/10 € are labels only; no monthly subscription. Legal page: „Собственост и
+  финансиране" + „Ако дарите" (Поверителност) describe it.
 
 ## Open problems
 - PC off/asleep = lost articles from the PC outlets (71% of the time 3-23 Nov). Catch-up reading (23 Nov) recovers the last
