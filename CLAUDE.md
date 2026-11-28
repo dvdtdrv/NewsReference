@@ -199,3 +199,6 @@ over http(s), not file://.
   challenge and windows-1251, Fakti's og:image sometimes missing -> feed photo): see docs/HISTORY.md "Reference".
 - Contact on the site: newsreference.contact@gmail.com. Legal page promises: removals in 72 h, corrections in 7 days,
   replies published next to the claim; update „Последна промяна" when its text changes.
+  28 Nov review with David: no name and no „студентски" on the site (his choice; GDPR controller then = the contact
+  address only), story headlines described as picked from outlets' own (AI only groups), article pages are opened
+  (photo + checks), photos load from "the server the outlet uses"; footer: „кой не" (not „кой мълчи").
