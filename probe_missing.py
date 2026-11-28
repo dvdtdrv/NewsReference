@@ -25,7 +25,7 @@ try:
 except Exception:
     pass
 
-USER_AGENT = "NewsReferenceBot/0.1 (student project comparing Bulgarian news coverage)"
+USER_AGENT = "NewsReferenceBot/0.1 (+https://newsreference.bg)"
 HEADERS = {"User-Agent": USER_AGENT}
 TIMEOUT = 20
 PAUSE = 1.5  # seconds between requests, to be polite

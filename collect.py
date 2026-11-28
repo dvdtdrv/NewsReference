@@ -37,7 +37,7 @@ try:
 except Exception:
     pass
 
-USER_AGENT = "NewsReferenceBot/0.1 (student project comparing Bulgarian news coverage)"
+USER_AGENT = "NewsReferenceBot/0.1 (+https://newsreference.bg)"
 HEADERS = {"User-Agent": USER_AGENT}
 # Used only for the outlets marked as_browser in feeds.py (BTA, bTV).
 BROWSER_HEADERS = {

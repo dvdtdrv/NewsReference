@@ -59,6 +59,8 @@ Either way the repo on GitHub is the source of truth: work on main's latest code
   notes; never add another). Before the site takes any money (even donations), talk to David first (BTA, bTV).
 - 28 Nov (David): no notes about outlets' emails, replies or permissions in this public repo (code comments, docs,
   CLAUDE.md); they stay in David's private notes.
+- Our program's User-Agent: `NewsReferenceBot/0.1 (+https://newsreference.bg)` (28 Nov; was "(student project ...)").
+  Keep the name NewsReferenceBot: outlets' rules may match it.
 
 ## How it works
 1. `collect.py` reads the outlets in `feeds.py` (RSS, news sitemaps, News.bg's /latest page) -> 7-day
