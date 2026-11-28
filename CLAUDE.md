@@ -56,9 +56,7 @@ Either way the repo on GitHub is the source of truth: work on main's latest code
   figures only; update text and facts together when a new annual report appears.
 - No Google News RSS (robots disallows). English-language outlets are left out (grouping is Bulgarian-only).
 - BTA: its feed only, at most once per 30 min. BTA and bTV are the only `as_browser` outlets (details in David's private
-  notes; never add another). Before the site takes any money (even donations), talk to David first (BTA, bTV).
-- 28 Nov (David): no notes about outlets' emails, replies or permissions in this public repo (code comments, docs,
-  CLAUDE.md); they stay in David's private notes.
+  notes; never add another).
 - Our program's User-Agent: `NewsReferenceBot/0.1 (+https://newsreference.bg)` (28 Nov; was "(student project ...)").
   Keep the name NewsReferenceBot: outlets' rules may match it.
 
@@ -156,7 +154,7 @@ over http(s), not file://.
   Always HTTPS. Custom domain set in the repo's Pages settings; the old github.io address forwards. Never remove the
   custom domain while Cloudflare is not Active (it once redirected the whole site to a dead address).
 - Google Search Console (Domain property) and Bing are David's.
-- Support page: 0,99 EUR/month promised, no payments built yet (see Hard rules before taking money).
+- Support page: 0,99 EUR/month promised, no payments built yet.
 
 ## Open problems
 - PC off/asleep = lost articles from the PC outlets (71% of the time 3-23 Nov). Catch-up reading (23 Nov) recovers the last
@@ -190,7 +188,6 @@ over http(s), not file://.
 3. Better grouping (embeddings for single articles; Haiku to confirm proposed joins), then a „Бизнес" filter.
 4. Fix Club Z quotes; tappable old-titles note.
 5. Later (ask first): LLM summaries per story, "copied from the wire" indicator, outlet spectrum (on hold).
-6. Before earning money: see Hard rules (BTA, bTV).
 
 ## Useful references
 - Commercial Register: `https://portal.registryagency.bg/CR/api/Deeds/<EIK>` (JSON), documents `/CR/api/Documents/<token>`
