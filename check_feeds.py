@@ -41,7 +41,7 @@ except Exception:
     pass
 
 # How we introduce ourselves to websites. Honest name = good manners.
-USER_AGENT = "NewsReferenceBot/0.1 (student project comparing Bulgarian news coverage)"
+USER_AGENT = "NewsReferenceBot/0.1 (+https://newsreference.bg)"
 HEADERS = {"User-Agent": USER_AGENT}
 TIMEOUT = 15  # seconds to wait for a site before giving up
 
