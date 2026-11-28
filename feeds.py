@@ -12,8 +12,7 @@ Each outlet has:
              the PC by fetch_local.py (workflow local-fetch.yml), and GitHub's run picks up the result
   photos_on_pc - GitHub reads the feed, but the article pages (photos) refuse GitHub: David's PC fetches them
   page_images - False for outlets whose article pages refuse us (403): keep the feed's photo
-  as_browser - introduce ourselves as a web browser. ONLY with the outlet's written permission
-               (kept in the permissions folder).
+  as_browser - introduce ourselves as a web browser. Only BTA and bTV (never add another outlet).
   catchup  - (local outlets) where the PC reads back what it missed while it was off (catchup.py, 23 Nov 2026):
              {"sitemap": address, "headlines": True if the sitemap itself has the headlines}
   semicolon_quotes - the feed turns quotation marks into ";" (Club Z): collect.py puts them back
@@ -23,9 +22,7 @@ Found with check_feeds.py and probe_missing.py on 31 Oct 2026.
 
 OUTLETS = [
     # --- Public / state media ---
-    # BTA blocks programs, but gave written permission on 31 Oct 2026 to read the feed with our
-    # program in any way, at most once every 30 minutes (the email is kept by David, outside the repository). So for BTA only,
-    # the program introduces itself as a browser.
+    # BTA: only its feed, at most once every 30 minutes (gentle); the program introduces itself as a browser.
     {"name": "BTA", "domain": "bta.bg", "type": "news agency",
      "feed": "https://www.bta.bg/bg/rss/free", "gentle": True, "as_browser": True},
     {"name": "BNT", "domain": "bntnews.bg", "type": "public TV",
@@ -35,8 +32,7 @@ OUTLETS = [
      "feed": "https://bnrnews.bg/api/rss/main"},
 
     # --- Commercial TV ---
-    # bTV gave written permission on 1 Nov 2026 to read its coverage through a browser for this
-    # project (the email is kept by David, outside the repository), so the program introduces itself as a browser for bTV only.
+    # bTV: read from David's PC; the program introduces itself as a browser.
     {"name": "bTV Novinite", "local": True, "domain": "btvnovinite.bg", "type": "commercial TV",
      "feed": "https://btvnovinite.bg/lbin/v3/rss.php", "as_browser": True,
      "catchup": {"sitemap": "https://btvnovinite.bg/lbin/v3/sitemap.php", "headlines": False,

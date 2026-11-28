@@ -25,7 +25,7 @@ SITE = "https://btvnovinite.bg"
 SECTIONS = ["bulgaria", "svetut", "predavania"]
 DEEPER = [5, 15]          # after page 2, these page numbers show how far back the pages go
 PAUSE = 5
-HEADERS = collect.BROWSER_HEADERS   # bTV allowed reading for this project as a browser (1 Nov 2026)
+HEADERS = collect.BROWSER_HEADERS   # bTV is read as a browser (feeds.py)
 
 
 def get(url):

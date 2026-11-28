@@ -4,7 +4,7 @@ Are the articles we collected still online? (added 5 Nov 2026)
 An outlet that deletes an article is worth knowing about, so every collected article's link is
 opened again a few times: about 1, 3, 7, 14 and 30 days after it was published. We read only the
 answer's status (the page itself is not downloaded), respect robots.txt and each site's pause
-between requests, and skip sites that refuse us anyway (BTA: permission covers the feed only;
+between requests, and skip sites that refuse us anyway (BTA: only its feed is read;
 Dnevnik and Capital: their pages refuse us).
 
 An article counts as deleted ("gone") only if its link answers "no such page" (404 or 410), or
