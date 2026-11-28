@@ -608,9 +608,8 @@ body.page-own #outlets, body.page-own #archive, body.page-own #about { border-to
 /* 21 Nov 2026 (David): „За проекта“ moved out of the header into its own, bigger footer block next to the legal links */
 .foot-project { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-size: 14.5px; }
 .foot .foot-big { font: 400 26px/1.05 var(--display); letter-spacing: .02em; text-transform: uppercase; color: #fff; }
-.foot-big span { display: inline-block; transition: transform .2s ease; }
-.foot .foot-big:hover { text-decoration: none; } .foot-big:hover span { transform: translateX(4px); }
-.foot-project p { margin: 0 0 2px; max-width: 30ch; line-height: 1.5; }
+/* 28 Nov 2026 (David): just „За проекта", no arrow or lines under it; underlined on hover so it reads as a link */
+.foot .foot-big:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .foot-about strong { display: block; font: 500 24px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; color: #fff; }
 .foot-about p { margin: 14px 0 0; max-width: 46ch; font-size: 15px; line-height: 1.55; }
 .foot nav { display: flex; flex-direction: column; gap: 11px; font-size: 14.5px; }
@@ -1228,7 +1227,7 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
     <div class="foot-top">
       <div class="foot-about">
         <strong>News Reference</strong>
-        <p>Кой какво отразява и кой мълчи: заглавията на българските медии на едно място, с връзка към оригинала. Независим проект, без реклами.</p>
+        <p>Кой какво отразява и кой не: заглавията на българските медии на едно място, с връзка към оригинала. Независим проект, без реклами.</p>
       </div>
       <nav aria-label="Сайтът">
         <h2>Сайтът</h2>
@@ -1237,9 +1236,7 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
         <a href="{{BASE}}tarsene.html">Търсене</a>
       </nav>
       <div class="foot-project">
-        <a class="foot-big" href="{{BASE}}za-proekta.html">За проекта <span aria-hidden="true">→</span></a>
-        <p>Защо го правим, кой стои зад него и какво предстои.</p>
-        <a href="{{BASE}}za-proekta.html#method">Как работи</a>
+        <a class="foot-big" href="{{BASE}}za-proekta.html">За проекта</a>
       </div>
       <nav aria-label="Правна информация">
         <h2>Правна информация</h2>
