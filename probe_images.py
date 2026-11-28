@@ -5,7 +5,7 @@ For a few recent articles per outlet it compares
   - the photo our collector takes from the feed, and
   - the photo the article page announces for sharing (og:image, the one Facebook/Viber previews show).
 Writes probe_images.json. Reads only the top part of each page (where og:image is), respects robots.txt,
-waits between requests, and skips BTA (its permission covers the feed only).
+waits between requests, and skips BTA (only its feed is read).
 
 Run with:   python probe_images.py
 """
@@ -49,7 +49,7 @@ def main():
     out = []
     for outlet in OUTLETS:
         if outlet.get("gentle"):
-            out.append({"outlet": outlet["name"], "skipped": "permission covers the feed only"})
+            out.append({"outlet": outlet["name"], "skipped": "only its feed is read"})
             continue
         try:
             articles, status, note = collect.fetch_outlet(outlet, {})

@@ -57,10 +57,8 @@ who each outlet is (ownership, money, disputes) and, later, where it sits on a s
 ## Decisions and why
 - **Headline, short summary and link only, never full text**: copyright; the site sends readers to outlets.
 - **No Google News RSS fallback**: Google's robots.txt disallows it.
-- **BTA** blocks programs; it allowed us in writing (31 Oct 2026; email + note kept by David, not in the repo) to read the feed at most
-  once per 30 min -> `as_browser`, `gentle`. **bTV** allowed reading "from the browser" for this student project
-  (1 Nov; email + note kept by David, not in the repo since 18 Nov). Commercial use, photos and attribution NOT covered: ask both again before
-  the project earns money.
+- **BTA** blocks programs; its feed is read at most once per 30 min -> `as_browser`, `gentle`. **bTV** is read `as_browser`
+  too. Details in David's private notes (28 Nov: not in this public repo).
 - **5 outlets refuse GitHub's servers** (bTV, Trud, Blitz, Marica: Cloudflare challenge 403; Bloomberg TV: its own
   403) -> read from David's PC (self-hosted runner) instead of bypassing. 21 Nov 2026: Dnes.bg and BG On Air answered
   GitHub 4/4 (probe-outlets.yml) and were moved back to GitHub (no `local`); BG On Air's article pages still refuse
@@ -73,8 +71,7 @@ who each outlet is (ownership, money, disputes) and, later, where it sits on a s
   opened fine) after the PC opened ~230 of its pages in two rounds, one every ~1.6 s (PC link checks 150/outlet/run, side by
   side). bTV/Dnes.bg/Bloomberg TV still opened. The site's photos then failed only on David's machine (a card looked
   "deleted"). Now: link_check PC_PER_OUTLET 40, PC_PAUSE 5 s, GITHUB_PAUSE 2 s, GIVE_UP 3 (stop an outlet for the run after 3
-  "can't tell" in a row; also in headline_audit.py, and fetch_photo_todo pauses 5 s). If BG On Air stays blocked, David asks it
-  (the universal email). Never work around a block (no other IP, no proxies).
+  "can't tell" in a row; also in headline_audit.py, and fetch_photo_todo pauses 5 s). Never work around a block (no other IP, no proxies).
 - **Novini.bg** via its news sitemap (robots disallows /api/*). **DW** via its news sitemap.
 - **Blindspot rule**: an outlet is "didn't cover" only if we read it in the last 3 h AND our archive of it reaches
   back before the story started, so an outlet we couldn't read is never falsely called silent.
@@ -209,10 +206,7 @@ who each outlet is (ownership, money, disputes) and, later, where it sits on a s
    Mode, "Under Attack" or Turnstile without updating the cookie section of the legal page). Legal page hosting sentence now names
    Cloudflare (Последна промяна 21 ноември 2026). Cloudflare "Recommendations" asks for email records (SPF/DMARC "no mail"): optional.
    Paid server dropped for now (David, 20 Nov: too expensive; the 5 Cloudflare/Bloomberg outlets refuse any data centre anyway):
-   site stays on free GitHub; the PC reads the 7 when it is on; David emails the outlets (universal text in the chat: NewsReferenceBot
-   User-Agent skip rule / separate feed address / secret token; open about future commercial plans). bTV replied it allows reading
-   but cannot change Cloudflare and suggested a click-the-check script: declined (never pass the challenge); a reply with the three
-   options was drafted. Feed depth measured 20 Nov evening: Trud sitemap 175 items = 7 days, bTV 51 = ~8.5 h, Blitz 51 = ~6 h,
+   site stays on free GitHub; the PC reads the 7 when it is on (never pass a Cloudflare challenge). Feed depth measured 20 Nov evening: Trud sitemap 175 items = 7 days, bTV 51 = ~8.5 h, Blitz 51 = ~6 h,
    Bloomberg TV 10 = ~3.5 h, Marica 10 = ~2 h, BG On Air 10 = ~2 h, Dnes.bg 10 = ~1 h (Dnes.bg rss.php?today now redirects to /rss/latest).
    Old plan steps for reference:
    a. newsreference.bg bought at Jump.bg 17 Nov (29.60 EUR/yr, renews 17.11.2027, owner David); registered 20 Nov; Jump.bg
