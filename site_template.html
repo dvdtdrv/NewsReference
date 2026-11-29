@@ -2145,6 +2145,7 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
     };
     (data.stories_rest ? loadRest() : Promise.resolve()).then(paint, paint);
     pd.querySelector(".od-scroll").scrollTop = 0;
+    pd.classList.toggle("full", matchMedia("(max-width: 700px)").matches);   // on a phone open full screen, like the outlet window (29 Nov, David: the small window looked buggy in the app)
     if (typeof pd.showModal === "function") pd.showModal(); else pd.setAttribute("open", "");
     history.pushState({ pd: 1 }, "");               // the phone's Back closes the window
     const root = document.documentElement, bar = innerWidth - root.clientWidth;
