@@ -289,11 +289,23 @@ body.has-viz .intro > div:not(.viz) { grid-area: text; align-self: start; }
 .periods .tab + .tab::before { content: "|"; display: inline-block; margin: 0 10px; color: var(--rule); }
 .periods .tab[aria-pressed="true"] { border-bottom-color: transparent; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .periods .tab + .tab[aria-pressed="true"]::before { text-decoration: none; }
+/* 29 Nov 2026 (David chose V2): on phones the three views become a segmented control and the period a dropdown chip,
+   so the filter bar reads like a phone app instead of a row of desktop links */
+.period-select, .menu.period { display: none; }        /* computers keep the period row; the dropdown is phone-only */
+.menu.period[hidden] { display: none !important; }      /* hidden when the view is not „Най-отразявани“ */
 @media (max-width: 700px) {
-  .sorters { align-items: flex-start; }
-  .periods { flex-wrap: nowrap; }
-  .periods .tab { font-size: 12px; letter-spacing: .04em; }
-  .periods .tab + .tab::before { margin: 0 6px; }
+  .sorters { align-items: flex-start; gap: 12px; }
+  .sorters .tabs:not(.periods) {
+    display: inline-flex; max-width: 100%; gap: 0; padding: 3px;
+    border: 1px solid var(--rule); border-radius: 999px; background: rgba(255,255,255,.4);
+  }
+  .sorters .tabs:not(.periods) .tab {
+    padding: 9px 13px; border: 0; border-radius: 999px; color: var(--muted);
+    font-size: 12.5px; letter-spacing: .03em;
+  }
+  .sorters .tabs:not(.periods) .tab[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
+  #periods { display: none !important; }                /* replaced by the dropdown */
+  .menu.period { display: inline-block; }
 }
 
 .story { padding-block: 36px 40px; border-bottom: 1px solid var(--rule); }
@@ -1036,6 +1048,14 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
           <button class="tab" type="button" data-period="week" aria-pressed="false">1 седмица</button>
           <button class="tab" type="button" data-period="month" aria-pressed="false">1 месец</button>
         </div>
+        <!-- 29 Nov 2026 (David chose V2): on phones the period is a dropdown chip instead of the row above -->
+        <select id="period-select" class="period-select" aria-label="Период">
+          <option value="12h">12 часа</option>
+          <option value="24h" selected>24 часа</option>
+          <option value="48h">48 часа</option>
+          <option value="week">1 седмица</option>
+          <option value="month">1 месец</option>
+        </select>
       </div>
     </div>
     <p class="view-note" id="view-note" hidden></p>
@@ -1480,6 +1500,7 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
     btn.addEventListener("keydown", keys);
     if (search) { search.addEventListener("keydown", keys); search.addEventListener("input", draw); }
     select.addEventListener("change", show);
+    select.refreshMenu = show;                       // so the label can be refreshed after the value is set in code
     show();
     return wrap;
   }
@@ -2300,6 +2321,10 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
     document.querySelectorAll(".tab[data-period]").forEach(t => t.setAttribute("aria-pressed", String(t.dataset.period === p)));
     // the period row (12 часа ... 1 месец) belongs to „Най-отразявани“ only
     periods.hidden = !!archiveDate || v !== "top";
+    if (periodSelect) {                              // keep the phone dropdown chip in step with the row
+      periodSelect.value = p; periodSelect.refreshMenu();
+      if (periodMenu) periodMenu.hidden = periods.hidden;
+    }
     feedTools.hidden = v !== "all";
     more.textContent = v === "all" ? "Покажи още новини" : "Покажи още истории";
     if (!archiveDate) document.getElementById("list-title").textContent = v === "all" ? "Новини" : "Истории";
@@ -2345,6 +2370,13 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
   }
   document.querySelectorAll(".tab[data-view]").forEach(t => t.addEventListener("click", () => { feedBack = null; setView(t.dataset.view); }));
   document.querySelectorAll(".tab[data-period]").forEach(t => t.addEventListener("click", () => setView(current, t.dataset.period)));
+  // 29 Nov 2026 (David chose V2): the period dropdown chip (shown on phones instead of the period row)
+  const periodSelect = document.getElementById("period-select");
+  let periodMenu = null;
+  if (periodSelect) {
+    periodMenu = makeMenu(periodSelect, { cls: "period" });
+    periodSelect.addEventListener("change", () => setView(current, periodSelect.value));
+  }
   more.addEventListener("click", renderMore);
   setView("top", archiveDate ? "48h" : "24h");
 
