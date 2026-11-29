@@ -52,7 +52,8 @@ Either way the repo on GitHub is the source of truth: work on main's latest code
 - Outlet info (`outlets_info.json`): verify every claim against its source and link it; label claim vs established,
   who says it, the other side's answer; for each attacker also show their documented ties; never call an attack a
   lie unless a court/record shows it; no private donors' names, no documents with ЕГН; paywalled sources end in
-  "(платен)"; no notes about our own access problems. Read scanned figures twice, zoomed. "facts" rows = audited
+  "(платен)"; no notes about our own access problems. Write like an editor, not a tool: no „не открихме / проверихме /
+  не сме проверили / прочетохме началото"; use „не е известно", „няма данни", „не е публикуван" (David, 29 Nov). Read scanned figures twice, zoomed. "facts" rows = audited
   figures only; update text and facts together when a new annual report appears.
 - No Google News RSS (robots disallows). English-language outlets are left out (grouping is Bulgarian-only).
 - BTA: its feed only, at most once per 30 min. BTA and bTV are the only `as_browser` outlets (details in David's private
