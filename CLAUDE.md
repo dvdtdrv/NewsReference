@@ -152,6 +152,8 @@ over http(s), not file://.
   A story counts for a town only if its headline or >= 1/3 of its articles name it (29 Nov; one passing mention put a
   Добрич story under Сливен). Grouping test 29 Nov: a "different regions don't join" rule was NOT adopted (it split
   one-occasion stories like Деня на християнското семейство, which David wants together).
+  geo_bg.json (29 Nov): София, Варна, Пловдив also match their districts/landmarks (Витоша, Люлин, Студентски град, НДК,
+  летище „Васил Левски", „столичн…"; Аспарухово, Галата, Златни пясъци; Кършияка, Столипиново, Младежкия хълм…).
 - „Медии", headline-change legend: the two notes under „Как се класифицира една смяна" are folded behind a round
   „!" next to the heading (28 Nov).
 
