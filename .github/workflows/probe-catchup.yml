@@ -3,6 +3,7 @@
 # its feed (at most 8 requests per outlet, 5 s apart) and hands back how far back each reaches
 # (probe_catchup.txt / .json, a download on the run's page). Changes nothing. Takes ~5 minutes.
 # check = btv-pages (23 Nov): probe_btv_pages.py instead, bTV's section pages (<= 13 requests, 5 s apart).
+# check = btv-article (29 Nov): probe_btv_article.py, why bTV's article pages give catch-up no headline/date (2 requests).
 
 name: Check catch-up sources of the PC outlets
 
@@ -10,11 +11,11 @@ on:
   workflow_dispatch:
     inputs:
       check:
-        description: "catchup = every PC outlet's sitemaps/feeds; btv-pages = how far back bTV's section pages reach"
+        description: "catchup = every PC outlet's sitemaps/feeds; btv-pages = how far back bTV's section pages reach; btv-article = one bTV article page"
         required: true
         default: "catchup"
         type: choice
-        options: [catchup, btv-pages]
+        options: [catchup, btv-pages, btv-article]
 
 permissions:
   contents: read
@@ -36,7 +37,9 @@ jobs:
           $py = "$env:USERPROFILE\anaconda3\python.exe"
           if (-not (Test-Path $py)) { $py = "python" }
           & $py -m pip install -q -r requirements.txt
-          if ("${{ github.event.inputs.check }}" -eq "btv-pages") { & $py probe_btv_pages.py } else { & $py probe_catchup.py }
+          if ("${{ github.event.inputs.check }}" -eq "btv-pages") { & $py probe_btv_pages.py }
+          elseif ("${{ github.event.inputs.check }}" -eq "btv-article") { & $py probe_btv_article.py }
+          else { & $py probe_catchup.py }
 
       - name: Hand back the result
         if: always()
@@ -47,5 +50,6 @@ jobs:
             probe_catchup.txt
             probe_catchup.json
             probe_btv_pages.json
+            probe_btv_article.json
           if-no-files-found: ignore
           retention-days: 14
