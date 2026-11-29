@@ -405,8 +405,14 @@ def hero_data(front):
     if geo:
         for town, (x, y, forms) in geo["cities"].items():
             rx = re.compile(r"(?<![а-я])(?:" + forms + ")")
-            hits = [st for st in stories
-                    if rx.search(" ".join([st["headline"]] + [a["title"] for a in st["articles"]]).lower())]
+            # 29 Nov 2026 (David): a story counts for a town only if its headline names the town or at least a third of
+            # its articles do (one article out of 8 that mentions Сливен put a Добрич story under Сливен)
+            def about(st):
+                if rx.search(st["headline"].lower()):
+                    return True
+                named = sum(1 for a in st["articles"] if rx.search(a["title"].lower()))
+                return named >= max(1, len(st["articles"]) / 3)
+            hits = [st for st in stories if about(st)]
             if not hits:
                 continue
             own = [st for st in hits if rx.search(st["headline"].lower())]
