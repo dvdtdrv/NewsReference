@@ -146,6 +146,8 @@ over http(s), not file://.
 - Phones (<= 480 px): article list (84 px photo left), one-line title, „Какво е това? +" button, „В числа" and pulse boxes,
   „Не отразиха +" opens on tap. Installed app: pull down to reload. Own rounded menus (`makeMenu`) replace <select>.
 - The outlet window (click any outlet name) shows totals, „Накратко" facts, outlet info with folded sources.
+- Map „Къде е новината": a tap on a town (dot or the list under the map) opens a window with ALL its stories of the
+  last 24 h, most covered first (`ids` per place in hero_data); a tap on one opens it in the list (29 Nov, David).
 - „Медии", headline-change legend: the two notes under „Как се класифицира една смяна" are folded behind a round
   „!" next to the heading (28 Nov).
 

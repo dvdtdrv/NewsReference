@@ -411,8 +411,11 @@ def hero_data(front):
                 continue
             own = [st for st in hits if rx.search(st["headline"].lower())]
             ex = max(own, key=lambda st: st["outlet_count"]) if own else None
+            # 29 Nov 2026 (David): a tap on a town opens a window with ALL its stories, most covered first;
+            # only their ids travel here (the page already has the stories themselves)
+            ids = [st["id"] for st in sorted(hits, key=lambda st: (-st["outlet_count"], st["last_updated"]))]
             places.append({"n": town, "x": x, "y": y, "c": len(hits),
-                           "h": ex["headline"] if ex else "", "id": ex["id"] if ex else ""})
+                           "h": ex["headline"] if ex else "", "id": ex["id"] if ex else "", "ids": ids})
         places.sort(key=lambda p: -p["c"])
     return {
         "stories": len(stories), "articles": len(recent), "hours": hours,

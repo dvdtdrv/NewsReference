@@ -690,6 +690,16 @@ body.compact .intro { padding-block: 40px 44px; align-items: center; }
 }
 @media (max-width: 480px) { .hits { --cols: 2; gap: 24px 14px; } .search-form input { font-size: 22px; } }
 
+/* ---------- town window (29 Nov 2026): a town on the map lists all its stories ---------- */
+dialog.od.pd { width: min(760px, calc(100vw - 24px)); }
+.pd-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.pd-list li { border-bottom: 1px solid var(--rule); }
+.pd-list button { display: block; width: 100%; padding: 14px 2px; border: 0; background: none; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+.pd-list b { display: block; font: 600 19px/1.25 "Source Serif 4", Georgia, serif; color: var(--ink); text-wrap: balance; }
+.pd-list span { display: block; margin-top: 6px; font: 400 13px/1.2 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pd-list button:hover b, .pd-list button:focus-visible b { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.pd-list .pd-wait { padding: 14px 2px; color: var(--muted); }
+
 /* ---------- outlet window: opens from „Медии“, same deep paper as the top of the site ---------- */
 button.outlet { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--rule); color: inherit; font: inherit; text-align: left; cursor: pointer; }
 button.outlet:hover .nm, button.outlet:focus-visible .nm { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
@@ -1256,6 +1266,22 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </button>
 
+<!-- 29 Nov 2026 (David): a town on the map opens this window with all of its stories -->
+<dialog class="od pd" id="pd" aria-labelledby="pd-name">
+  <div class="od-scroll">
+    <div class="od-body">
+      <div class="od-head">
+        <div>
+          <p class="od-eyebrow">Къде е новината</p>
+          <h2 id="pd-name"></h2>
+          <p class="od-meta" id="pd-meta"></p>
+        </div>
+        <button class="od-close" id="pd-close" type="button" aria-label="Затвори">×</button>
+      </div>
+      <ol class="pd-list" id="pd-list"></ol>
+    </div>
+  </div>
+</dialog>
 <dialog class="od" id="od" aria-labelledby="od-name">
   <div class="od-bar" id="od-bar" aria-hidden="true"><i></i></div>
   <div class="od-scroll">
@@ -1699,7 +1725,7 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
                  svg("text", { x: C, y: C + 24, "text-anchor": "middle", class: "mid-l" }, "истории за 24 часа"));
     document.getElementById("viz-wheel").append(wheel);
 
-    // the map: towns named in the stories; a tap opens the town's story
+    // the map: towns named in the stories; a tap opens a window with all the town's stories (29 Nov 2026)
     const mapPane = document.getElementById("viz-map"), places = H.places || [];
     if (H.map && places.length) {
       const m = svg("svg", { viewBox: `-10 -10 ${H.map.w + 20} ${H.map.h + 20}`, class: "bgmap", role: "img", "aria-label": "Места, споменати в историите за последните 24 часа" });
@@ -1710,7 +1736,7 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
         const g = svg("g", { class: "town", tabindex: 0, role: "button", "aria-label": `${p.n}: ${p.c} истории` });
         g.append(svg("circle", { cx: p.x, cy: p.y, r: (4 + 26 * (p.c / maxP) ** 0.6).toFixed(1) }), svg("circle", { class: "core", cx: p.x, cy: p.y, r: 2.2 }),
                  svg("title", {}, `${p.n}: ${p.c} ${p.c === 1 ? "история" : "истории"}`));
-        const open = () => { if (p.id) showStory(p.id); };
+        const open = () => openPlace(p);
         g.addEventListener("click", open);
         g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
         m.append(g);
@@ -1725,7 +1751,7 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
         const li = el("li"), b = el("button");
         b.type = "button";
         b.append(el("b", null, p.n), el("span", null, `${p.c} ${p.c === 1 ? "история" : "истории"}`), el("em", null, p.h));
-        b.addEventListener("click", () => showStory(p.id));
+        b.addEventListener("click", () => openPlace(p));
         li.append(b); ul.append(li);
       });
       mapPane.append(m, ul);
@@ -2086,6 +2112,46 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
     }
     (feedBack ? node.previousSibling : node).scrollIntoView({ block: "start" }); node.classList.add("flash");
   }
+  // a town on the map (29 Nov 2026, David): a window with all its stories of the last 24 hours, most covered first;
+  // a tap on one closes the window and opens that story in the list
+  const pd = document.getElementById("pd");
+  let pdThen = null;                                  // a story to open once the window has closed
+  function openPlace(p) {
+    const ids = p.ids && p.ids.length ? p.ids : (p.id ? [p.id] : []);
+    if (!ids.length) return;
+    document.getElementById("pd-name").textContent = p.n;
+    document.getElementById("pd-meta").textContent = `${p.c} ${p.c === 1 ? "история" : "истории"} за последните 24 часа`;
+    const list = document.getElementById("pd-list");
+    list.replaceChildren(el("li", "pd-wait", "Зареждане…"));
+    const paint = () => {
+      const byId = new Map(data.stories.map(s => [s.id, s]));
+      list.replaceChildren(...ids.map(id => byId.get(id)).filter(Boolean).map(s => {
+        const li = el("li"), b = el("button");
+        b.type = "button";
+        const n = s.outlet_count || (s.outlets || []).length;
+        b.append(el("b", null, s.headline), el("span", null, `${n} ${n === 1 ? "медия" : "медии"} · ${when(s.last_updated)}`));
+        b.addEventListener("click", () => {
+          // the window's own history step is undone first (the browser may move the page when it is), THEN the story opens
+          if (history.state && history.state.pd) { pdThen = s.id; closePd(); } else { closePd(); showStory(s.id); }
+        });
+        li.append(b); return li;
+      }));
+    };
+    (data.stories_rest ? loadRest() : Promise.resolve()).then(paint, paint);
+    pd.querySelector(".od-scroll").scrollTop = 0;
+    if (typeof pd.showModal === "function") pd.showModal(); else pd.setAttribute("open", "");
+    history.pushState({ pd: 1 }, "");               // the phone's Back closes the window
+    const root = document.documentElement, bar = innerWidth - root.clientWidth;
+    root.style.overflow = "hidden";
+    if (bar > 0) root.style.paddingRight = `${bar}px`;
+  }
+  const closePd = () => { if (pd.open) pd.close ? pd.close() : pd.removeAttribute("open"); };
+  pd.addEventListener("close", () => {
+    document.documentElement.style.overflow = ""; document.documentElement.style.paddingRight = "";
+    if (history.state && history.state.pd) { popSkip = true; history.back(); }
+  });
+  document.getElementById("pd-close").addEventListener("click", closePd);
+  pd.addEventListener("click", e => { if (e.target === pd) closePd(); });   // a click on the dimmed page closes it
   // back from a story (the button above it or the browser's Back): the same list, at the row we left
   async function backToFeed() {
     const b = feedBack; feedBack = null;
@@ -2097,9 +2163,14 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
   }
   // the browser's Back: first it closes the outlet window, otherwise it goes back from a story to the list
   window.addEventListener("popstate", () => {
-    if (popSkip) { popSkip = false; return; }
+    if (popSkip) {
+      popSkip = false;
+      if (pdThen) { const id = pdThen; pdThen = null; setTimeout(() => showStory(id), 0); }
+      return;
+    }
     const d = document.getElementById("od");
     if (d.open) return d.close ? d.close() : d.removeAttribute("open");
+    if (pd.open) return pd.close ? pd.close() : pd.removeAttribute("open");
     if (feedBack) backToFeed();
   });
   function feedRow([iso, outlet, title, link, sid, n, day]) {
