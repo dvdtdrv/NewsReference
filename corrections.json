@@ -38,5 +38,12 @@
   "drop": [
    "https://banker.bg/2026/11/13/denyat-po-diagonal-13-noemvri-2026-g/"
   ]
+ },
+ {
+  "name": "2026-11-29: Студентски град title not from PIK",
+  "why": "PIK's headline has a grammar mistake („Студентския град“); David: titles never from PIK (feeds.NO_TITLE)",
+  "day": "2026-11-28",
+  "story": "972af5cd15",
+  "headline": "Студентски град посрещна снежната стихия без парно и топла вода"
  }
 ]

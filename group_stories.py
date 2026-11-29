@@ -29,7 +29,7 @@ import numpy as np
 from sklearn.cluster import AgglomerativeClustering
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from feeds import OUTLETS, UNTRACKED
+from feeds import OUTLETS, UNTRACKED, NO_TITLE
 from versions import all_links, collapse, first_link
 
 try:
@@ -302,6 +302,8 @@ def main():
             t = recent[i]["title"]
             if "!" in t or re.search(r"\b[А-ЯA-Z]{4,}\b", t):
                 score[k] -= 0.05
+            if recent[i]["outlet"] in NO_TITLE:   # never the story's title (feeds.NO_TITLE), unless nothing else is left
+                score[k] -= 10
         central = recent[members[int(score.argmax())]]
         first_seen = items[0]["published"]
         not_covered = [o["name"] for o in OUTLETS

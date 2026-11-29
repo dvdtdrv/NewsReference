@@ -122,6 +122,10 @@ OUTLETS = [
      "feed": "https://www.moreto.net/rss/lastnews.xml"},
 ]
 
+# Outlets whose headlines are never used as a story's title (David, 29 Nov 2026: frequent spelling mistakes);
+# their articles still appear in the stories as usual
+NO_TITLE = {"PIK"}
+
 # Outlets we'd like but can't read yet. The website lists these so nobody
 # mistakes "not tracked" for "didn't cover the story".
 UNTRACKED = []   # BNR, Novini.bg and Dir.bg were here until 1 Nov 2026; all three are tracked now

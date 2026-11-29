@@ -76,6 +76,8 @@ Either way the repo on GitHub is the source of truth: work on main's latest code
    paraphrase-multilingual-MiniLM-L12-v2, GitHub only; rules: meaning >= 0.70, party-only names >= 0.80, wording >= 0.30,
    12 h, shared name/place, no conflicting places from `places.json`; log in data/merge_log.json).
    `corrections.json` = hand fixes of saved stories (applied once each).
+   Story titles are never taken from `feeds.NO_TITLE` outlets (PIK; David, 29 Nov: spelling mistakes), in both
+   group_stories.py and matching.best_headline; their articles still count.
 4. `build_site.py` + `site_template.html` (all CSS + JS of every page) -> `site/`: front page (index), medii.html,
    arhiv.html + archive days, tarsene.html (Pagefind search, `build_search.mjs`), za-proekta.html, pravila.html (legal), support page,
    outlets.json, feed/*.json („Всички новини": one file per hour + feed/o-NAME.json per outlet, 23 Nov: picking DW

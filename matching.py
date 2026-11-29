@@ -39,6 +39,8 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 
+from feeds import NO_TITLE
+
 MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 MEANING = 0.70           # how close the meaning must be (0-1)
 WORDING = 0.30           # how close the wording must be (0-1)
@@ -232,6 +234,8 @@ def best_headline(articles, vec):
         s = float(vec[a["link"]] @ centre)
         if "!" in a["title"] or re.search(r"\b[А-ЯA-Z]{4,}\b", a["title"]):
             s -= 0.05                                    # shouting headlines lose a little
+        if a.get("outlet") in NO_TITLE:                  # never the title (feeds.NO_TITLE), unless nothing else is left
+            s -= 10
         return s
     title = max(articles, key=score)["title"]
     # the same cleaning as group_stories.clean_headline: drop tags like (ВИДЕО), tone down "!"
