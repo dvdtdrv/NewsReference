@@ -241,6 +241,7 @@ body.has-viz .intro > div:not(.viz) { grid-area: text; align-self: start; }
 .places em { display: block; font-style: normal; font-size: 13px; line-height: 1.35; color: var(--ink-soft);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .places button:hover em { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.places .pl-town:hover b, .places .pl-town:focus-visible b { text-decoration: underline; text-underline-offset: 3px; }
 /* the pulse */
 .pulse { margin-top: 26px; max-width: 360px; }
 .pulse-cap { font: 400 12px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
@@ -1748,11 +1749,15 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
       });
       const ul = el("ul", "places");
       places.filter(p => p.h).slice(0, 4).forEach(p => {
-        const li = el("li"), b = el("button");
-        b.type = "button";
-        b.append(el("b", null, p.n), el("span", null, `${p.c} ${p.c === 1 ? "история" : "истории"}`), el("em", null, p.h));
-        b.addEventListener("click", () => openPlace(p));
-        li.append(b); ul.append(li);
+        // 29 Nov 2026 (David): the town and its count open the town's window; the headline opens that story itself
+        const li = el("li"), town = el("button", "pl-town"), story = el("button", "pl-story");
+        town.type = story.type = "button";
+        town.append(el("b", null, p.n), el("span", null, `${p.c} ${p.c === 1 ? "история" : "истории"}`));
+        town.setAttribute("aria-label", `${p.n}: всички ${p.c} ${p.c === 1 ? "история" : "истории"}`);
+        story.append(el("em", null, p.h));
+        town.addEventListener("click", () => openPlace(p));
+        story.addEventListener("click", () => showStory(p.id));
+        li.append(town, story); ul.append(li);
       });
       mapPane.append(m, ul);
     } else document.querySelector('.viz-tabs [data-p="map"]').hidden = true;
@@ -2117,7 +2122,8 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
   const pd = document.getElementById("pd");
   let pdThen = null;                                  // a story to open once the window has closed
   function openPlace(p) {
-    const ids = p.ids && p.ids.length ? p.ids : (p.id ? [p.id] : []);
+    let ids = p.ids && p.ids.length ? p.ids : (p.id ? [p.id] : []);
+    if (p.id) ids = [p.id, ...ids.filter(i => i !== p.id)];      // the story named under the map comes first
     if (!ids.length) return;
     document.getElementById("pd-name").textContent = p.n;
     document.getElementById("pd-meta").textContent = `${p.c} ${p.c === 1 ? "история" : "истории"} за последните 24 часа`;

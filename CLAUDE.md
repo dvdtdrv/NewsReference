@@ -148,6 +148,7 @@ over http(s), not file://.
 - The outlet window (click any outlet name) shows totals, „Накратко" facts, outlet info with folded sources.
 - Map „Къде е новината": a tap on a town (dot or the list under the map) opens a window with ALL its stories of the
   last 24 h, most covered first (`ids` per place in hero_data); a tap on one opens it in the list (29 Nov, David).
+  In the 4-town list under the map, the town + count open that window, the headline opens its story directly.
 - „Медии", headline-change legend: the two notes under „Как се класифицира една смяна" are folded behind a round
   „!" next to the heading (28 Nov).
 
