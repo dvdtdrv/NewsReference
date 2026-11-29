@@ -15,5 +15,5 @@ are matched to the old fonts' stroke thickness; size-adjust in site_template.htm
   optical size 144, weights 410 / italic 250, Bulgarian + basic Latin only. Licence OFL-roboto-serif.txt.
 
 kalam-latin-300.woff2 (22 Nov 2026; Light since 28 Nov, David: Regular looked too thick): the footer's line
-„Jesus Christ is the greatest news." (David). Kalam Light from github.com/google/fonts, Latin only (fontTools),
+„Jesus Christ is the greatest news after all." (David). Kalam Light from github.com/google/fonts, Latin only (fontTools),
 ~21 KB, licence in OFL-kalam.txt.
