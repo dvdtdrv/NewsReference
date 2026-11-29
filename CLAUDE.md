@@ -118,7 +118,8 @@ Either way the repo on GitHub is the source of truth: work on main's latest code
 - By hand only: `probe-outlets.yml` (can GitHub read the local outlets now?), `probe-catchup.yml` (PC, 23 Nov: how far
   back can each local outlet's robots-named sitemaps / feed page 2 reach? `probe_catchup.py`, <= 8 requests per outlet), `headline-audit.yml` (PC: opens every
   archived page of ONE outlet once, uploads a report, changes nothing; `recheck.json` makes chosen links due once),
-  `probe-images.yml`.
+  `probe-images.yml`. probe-catchup.yml check = btv-article (29 Nov): `probe_btv_article.py` opens ONE missing bTV article
+  page and reports why catch-up finds "no headline/date" there.
 
 ### Testing a page change locally
 Get the data branch into `data/`, run `python build_site.py`, serve `site/` (`python -m http.server 8765`), check with
