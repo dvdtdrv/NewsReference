@@ -468,3 +468,6 @@ who each outlet is (ownership, money, disputes) and, later, where it sits on a s
   How-tos: PDFs in the PC browser - fetch the bytes in page JS, then pdf.js via dynamic import from jsdelivr (works on uni-vt.bg and
   legalacts, blocked by CSP on the register portal); register documents: fetch /CR/api/Documents/<token> from a portal page, then show
   them with a blob URL in an <embed> and read by screenshots (they are scans). vks.bg, legalacts, cik.bg, sigma.midt.bg open fine there.
+- 30 Nov 2026 (David): donations paused until the accounting of donations is sorted out. The Revolut link and amount buttons
+  are gone from abonament.html (box now says „Даренията са временно спрени"), its intro and the legal page say the site takes no
+  donations now (pravila „Последна промяна" 30 Nov). The „Подкрепи" pill stays. To restore: git history, commit "Pause donations".
