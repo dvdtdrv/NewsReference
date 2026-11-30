@@ -1079,14 +1079,10 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
     </section>
 
     <section id="support" hidden>
-      <!-- 28 Nov 2026 (David chose A): one-time donations only, through Revolut; no monthly subscription -->
+      <!-- 30 Nov 2026 (David): donations paused until their accounting is sorted out (the 28 Nov Revolut box is in git history) -->
       <div class="don">
-        <h3>Еднократно дарение</h3>
-        <!-- 28 Nov 2026 (David): the amounts are buttons; the chosen one goes into the Revolut link (?amount= in cents) -->
-        <div class="amts" role="group" aria-label="Сума"><button type="button" data-eur="3" aria-pressed="false">3 €</button><button type="button" data-eur="5" aria-pressed="false">5 €</button><button type="button" data-eur="10" aria-pressed="false">10 €</button><button type="button" data-eur="" aria-pressed="true">сума по избор</button></div>
-        <p>Всяка сума помага. Сайтът остава безплатен и без реклами за всички.</p>
-        <a class="cta" id="donate" href="https://revolut.me/dvdtdrv" target="_blank" rel="noopener noreferrer">Дари</a>
-        <p class="pay-note">Плащането става в Revolut. Сайтът не събира данни за дарителите.</p>
+        <h3>Даренията са временно спрени</h3>
+        <p>В момента сайтът не приема дарения. Благодарим ви, че искате да помогнете!</p>
       </div>
     </section>
 
@@ -1170,7 +1166,7 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
         <p>News Reference е независим, нетърговски проект от България.</p>
         <p>Връзка с нас: <a href="mailto:newsreference.contact@gmail.com">newsreference.contact@gmail.com</a>. Отговаряме на всяко писмо; на искания за премахване – до 72 часа, на искания за корекция – до 7 дни.</p>
         <h3>Собственост и финансиране</h3>
-        <p>Сайтът няма друг собственик, няма реклами, спонсори или платено съдържание и не е получавал държавни или партийни средства. Не се продава нищо. Читателите могат да подкрепят сайта с доброволно еднократно дарение през страницата „Подкрепи“; даренията не дават влияние върху съдържанието.</p>
+        <p>Сайтът няма друг собственик, няма реклами, спонсори или платено съдържание и не е получавал държавни или партийни средства. Не се продава нищо. Сайтът засега не приема дарения.</p>
       </article>
 
       <article id="usloviya">
@@ -1206,7 +1202,7 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
         <h3>Ако ни пишете</h3>
         <p>Пазим писмото и адреса ви само за да отговорим и да документираме корекция или премахване (основание: законен интерес и изпълнение на законово задължение), не по-дълго от 3 години. Пощата се обслужва от Google (Gmail).</p>
         <h3>Ако дарите</h3>
-        <p>Даренията се правят в Revolut, по неговите правила за поверителност; самият сайт не събира данни за дарителите. Виждаме само името, което Revolut показва към плащането, и не го използваме за нищо друго.</p>
+        <p>В момента сайтът не приема дарения.</p>
         <h3>Лица, споменати в сайта</h3>
         <p>В „Медии“ се посочват имена на собственици, управители и други лица с публична роля в медиите. Данните идват от публични регистри (Търговски регистър, регистри на СЕМ и Министерството на културата), публикувани отчети, съдебни актове и публикации в медиите и се обработват за журналистически цели и в обществен интерес – прозрачност на медийната собственост (чл. 85 от Регламент (ЕС) 2016/679, чл. 25з от ЗЗЛД). Не публикуваме ЕГН, адреси, данни за здраве или семейство, нито имена на частни дарители.</p>
         <h3>Вашите права</h3>
@@ -1245,7 +1241,7 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
         </ul>
       </article>
 
-      <p class="legal-date">Последна промяна: 28 ноември 2026 г.</p>
+      <p class="legal-date">Последна промяна: 30 ноември 2026 г.</p>
     </section>
  </div>
  <footer class="foot">
@@ -1563,7 +1559,7 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
     document.title = "Подкрепи · News Reference";
     document.getElementById("intro-title").textContent = "Подкрепи News Reference.";
     document.getElementById("intro-text").textContent =
-      "Сайтът е безплатен, без реклами и без бисквитки. Ако ви е полезен, може да го подкрепите с еднократно дарение. То покрива домейна и времето, нужно да следим още медии и да показваме кой какво отразява.";
+      "Сайтът е безплатен, без реклами и без бисквитки. В момента не приема дарения.";
     ["stories", "view-note", "list", "more-wrap", "archive", "stats"].forEach(id => {
       document.getElementById(id).hidden = true;
     });
@@ -3041,17 +3037,5 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
     const open = b.getAttribute("aria-expanded") !== "true";
     b.setAttribute("aria-expanded", String(open)); notes.hidden = !open;
   });
-})();
-// „Подкрепи": a chosen amount goes into the Revolut link, so the donor's page opens with it filled in (28 Nov 2026, David)
-(() => {
-  const don = document.getElementById("donate"), amts = document.querySelectorAll("#support .amts button");
-  if (!don || !amts.length) return;
-  const LINK = "https://revolut.me/dvdtdrv";
-  amts.forEach(b => b.addEventListener("click", () => {
-    amts.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    const eur = b.dataset.eur;
-    don.href = eur ? `${LINK}?amount=${eur * 100}&currency=EUR` : LINK;   // Revolut counts in cents
-    don.textContent = eur ? `Дари ${eur} €` : "Дари";
-  }));
 })();
 </script>
