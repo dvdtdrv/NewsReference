@@ -470,3 +470,7 @@ who each outlet is (ownership, money, disputes) and, later, where it sits on a s
   them with a blob URL in an <embed> and read by screenshots (they are scans). vks.bg, legalacts, cik.bg, sigma.midt.bg open fine there.
 - 30 Nov 2026 (David): donations paused until the accounting of donations is sorted out. The support panel stays as it was
   (amount buttons, „Дари"), but „Дари" is now a plain button that leads nowhere; the Revolut link is gone from the site.
+- 8 Dec 2026: since ~1 Dec GitHub ran update.yml's hourly backup timer only every 4-12 h, so with the PC off the site froze for hours
+  (7 h on 8 Dec). The timer now asks 4 times an hour (:07 :22 :37 :52); a new "gate" job lets a timer run through only when
+  the data branch is older than 40 min and no other update waits or runs, so outlets are not read more often and the PC's
+  waiting round (local-fetch cancels older ones) is not restarted while the normal cycle works.

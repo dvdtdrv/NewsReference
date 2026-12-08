@@ -15,7 +15,9 @@ name: Update News Reference
 
 on:
   schedule:
-    - cron: "37 * * * *"       # backup, once an hour; normally David's PC starts this every ~30 minutes
+    # backup: asked 4 times an hour (8 Dec 2026: since ~1 Dec GitHub ran the hourly one only every 4-12 h); the "gate"
+    # job lets one through only after a 40-minute gap. Normally David's PC starts this every ~30 minutes.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -29,7 +31,34 @@ concurrency:
   cancel-in-progress: false   # never let two runs overwrite each other's data
 
 jobs:
+  # A backup (timer) run does nothing while the normal ~30-minute cycle works: when the data was saved less than
+  # 40 minutes ago, or another update is already waiting or running. So the 4 tries an hour never read the outlets
+  # more often than usual and don't cut into the PC's rounds; they only restart the cycle after a gap (8 Dec 2026).
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - name: Is an update needed now?
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          go=yes
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            saved=$(gh api "repos/$GITHUB_REPOSITORY/commits/data" --jq .commit.committer.date) || saved=""
+            age=999
+            [ -n "$saved" ] && age=$(( ($(date +%s) - $(date -d "$saved" +%s)) / 60 ))
+            waiting=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/runs?per_page=10" \
+              --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }} and .status != \"completed\")] | length") || waiting=0
+            echo "data saved $age min ago; other updates waiting or running: $waiting"
+            if [ "$age" -lt 40 ] || [ "${waiting:-0}" -gt 0 ]; then go=no; fi
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"; echo "go=$go"
+
   update:
+    needs: gate
+    if: needs.gate.outputs.go == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 30         # normal runs take 6-9 minutes; 30 leaves room after a long pause
     # no "environment" here: the Pages publishing slot is only taken by the short "publish" job below,
