@@ -474,3 +474,12 @@ who each outlet is (ownership, money, disputes) and, later, where it sits on a s
   (7 h on 8 Dec). The timer now asks 4 times an hour (:07 :22 :37 :52); a new "gate" job lets a timer run through only when
   the data branch is older than 40 min and no other update waits or runs, so outlets are not read more often and the PC's
   waiting round (local-fetch cancels older ones) is not restarted while the normal cycle works.
+- 8 Dec 2026: GitHub read-back after a gap (read_back.py, feeds.py "read_back"): when an outlet was last read 45+ min ago,
+  collect.py also reads a longer list back to that time (max 48 h): news sitemaps with headlines of Fakti (2 days), Mediapool
+  (2 days), Actualno (~1.5 days), 1 request each; News.bg latest?page=2..8 (crawl-delay 10 s); Evrocom feed/?paged=2..12.
+  Only added, never counted as renames; photos come later via backfill_page_images. Feed reach measured 8 Dec midday:
+  under 5 h: BG On Air 1.4, Banker 2.0, Dir.bg 3.0, Actualno 3.3, Dnevnik 3.6, Moreto 4.4, Mediapool 4.7; Dnes.bg, Focus,
+  Fakti, Evrocom ~1-1.5 h. No usable list: Dnes.bg (9.5 MB sitemap, no headlines), Focus, Dir.bg, Moreto; Dnevnik and Banker
+  sitemaps answer 403; BG On Air left alone (it blocked David once); BTA feed only (rule).
+  Same day News.bg redesigned its pages (<a class="card"> / "cover", exact <time datetime>): read_newsbg_page reads the new
+  layout (old one kept as fallback); News.bg had given "no articles found" since ~04:00 UTC.

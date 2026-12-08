@@ -15,6 +15,8 @@ Each outlet has:
   as_browser - introduce ourselves as a web browser. Only BTA and bTV (never add another outlet).
   catchup  - (local outlets) where the PC reads back what it missed while it was off (catchup.py, 23 Nov 2026):
              {"sitemap": address, "headlines": True if the sitemap itself has the headlines}
+  read_back - (GitHub outlets) a longer list read only after a gap of 45+ min (read_back.py, 8 Dec 2026):
+             {"sitemap": news sitemap with headlines} or {"pages": address with {n}, "max": last page}
   semicolon_quotes - the feed turns quotation marks into ";" (Club Z): collect.py puts them back
 
 Found with check_feeds.py and probe_missing.py on 31 Oct 2026.
@@ -48,7 +50,8 @@ OUTLETS = [
     {"name": "Capital", "domain": "capital.bg", "type": "weekly / business",
      "feed": "https://www.capital.bg/rss/", "page_images": False},
     {"name": "Mediapool", "domain": "mediapool.bg", "type": "online, politics",
-     "feed": "https://www.mediapool.bg/rss"},
+     "feed": "https://www.mediapool.bg/rss",
+     "read_back": {"sitemap": "https://www.mediapool.bg/news-sitemap.xml"}},
     {"name": "Standart", "domain": "standartnews.com", "type": "daily",
      "feed": "https://www.standartnews.com/rss?p=1"},
     {"name": "24 Chasa", "domain": "24chasa.bg", "type": "mass daily",
@@ -66,9 +69,11 @@ OUTLETS = [
     {"name": "Dnes.bg", "domain": "dnes.bg", "type": "online portal",
      "feed": "https://www.dnes.bg/rss/latest"},
     {"name": "Actualno", "domain": "actualno.com", "type": "online portal",
-     "feed": "https://www.actualno.com/rss"},
+     "feed": "https://www.actualno.com/rss",
+     "read_back": {"sitemap": "https://www.actualno.com/sitemap/news_site_map.xml"}},
     {"name": "Fakti", "domain": "fakti.bg", "type": "online portal",
-     "feed": "https://fakti.bg/feed"},
+     "feed": "https://fakti.bg/feed",
+     "read_back": {"sitemap": "https://fakti.bg/sitemapNews.xml"}},
     {"name": "Offnews", "domain": "offnews.bg", "type": "online portal",
      "sitemap": "https://offnews.bg/xml/sitemap.php?type=news"},
     {"name": "Blitz", "local": True, "domain": "blitz.bg", "type": "online portal",
@@ -95,7 +100,8 @@ OUTLETS = [
      "feed": "https://www.vesti.bg/rss"},
     # News.bg has no feed or sitemap; we read its "latest news" page (robots.txt allows it)
     {"name": "News.bg", "domain": "news.bg", "type": "online portal",
-     "page": "https://news.bg/latest"},
+     "page": "https://news.bg/latest",
+     "read_back": {"pages": "https://news.bg/latest?page={n}", "max": 8}},
     # BG On Air: its feed answers GitHub, but its article pages still refuse GitHub (403), so the PC
     # sends the photos and does the deleted-articles check (photos_on_pc), like Euronews BG
     {"name": "BG On Air", "domain": "bgonair.bg", "type": "commercial TV",
@@ -104,7 +110,8 @@ OUTLETS = [
      "feed": "https://www.bloombergtv.bg/rss/news",
      "catchup": {"sitemap": "https://www.bloombergtv.bg/sitemap/sitemap-1.xml", "headlines": False}},
     {"name": "Evrocom", "domain": "eurocom.bg", "type": "commercial TV",
-     "feed": "https://eurocom.bg/feed/"},
+     "feed": "https://eurocom.bg/feed/",
+     "read_back": {"pages": "https://eurocom.bg/feed/?paged={n}", "max": 12}},
     {"name": "Euronews BG", "domain": "euronews.bg", "type": "international",
      "feed": "https://euronews.bg/feed/", "photos_on_pc": True},
     # DW's Bulgarian service has no Bulgarian feed; its news sitemap lists headlines, times and photos
