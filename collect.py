@@ -30,6 +30,7 @@ import requests
 from feeds import OUTLETS
 from versions import Index, collapse, merge
 import link_check
+import read_back
 from limits import within
 
 try:
@@ -574,11 +575,26 @@ def relative_time(text):
 
 def read_newsbg_page(text, outlet):
     """News.bg has no feed or sitemap, so we read its public "latest news" page (robots.txt allows it).
-    Each item: a link with class "title", a photo, and a relative time like "преди 2 часа".
-    The time is approximate (to the hour) the first time we see an older article; new articles
-    show minutes, and an article keeps the time from when we first saw it."""
+    Since its redesign (8 Dec 2026) each item is an <a class="cover ..."> (the top one) or <a class="card"> with the
+    headline in its title element, a photo and an exact <time datetime="...">. Before, items were <div class="topic">
+    with a relative time like "преди 2 часа" (still read, in case the old layout comes back)."""
     out = []
-    for block in re.findall(r'<div class="topic">(.*?)</li>', text, re.S):
+    for link, block in re.findall(r'<a\s+href="([^"]+)"\s+class="(?:card|cover\b[^"]*)">(.*?)</a>', text, re.S):
+        title = re.search(r'class="(?:card|cover)__title[^"]*">(.*?)</h[23]>', block, re.S)
+        when = re.search(r'<time[^>]*datetime="([^"]+)"', block)
+        img = re.search(r'<img src="([^"]+)"', block)
+        d = parse_date(when.group(1)) if when else None
+        if not title:
+            continue
+        out.append({
+            "outlet": outlet["name"],
+            "title": clean_text(re.sub(r"<[^>]+>", " ", title.group(1))),
+            "link": html.unescape(link),
+            "summary": "",
+            "published": d.isoformat() if d else None,
+            "image": html.unescape(img.group(1)) if img else "",
+        })
+    for block in re.findall(r'<div class="topic">(.*?)</li>', text, re.S):      # the layout before 8 Dec 2026
         link = re.search(r'<a href="([^"]+)" class="title">\s*(.*?)\s*</a>', block, re.S)
         when = re.search(r'<p class="time">\s*(.*?)\s*</p>', block, re.S)
         img = re.search(r'<img src="([^"]+)"', block)
@@ -593,7 +609,11 @@ def read_newsbg_page(text, outlet):
             "published": d.isoformat() if d else None,
             "image": html.unescape(img.group(1)) if img else "",
         })
-    return out
+    seen, unique = set(), []
+    for a in out:
+        if a["link"] not in seen:
+            seen.add(a["link"]); unique.append(a)
+    return unique
 
 
 def fetch_outlet(outlet, state, cache=None, known=()):
@@ -715,6 +735,11 @@ def main():
             fetched, word, note = from_local(outlet, local)
         else:
             fetched, word, note = fetch_outlet(outlet, state, photos, seen_links)
+            if word == "ok" and outlet.get("read_back"):
+                # no update for a while: also read the outlet's longer list (read_back.py, 8 Dec 2026)
+                back, back_note = read_back.read_back(outlet, old_status.get(outlet["name"], {}).get("last_ok"), NOW)
+                fetched += back
+                note = "; ".join(x for x in (note, back_note) if x)
         added = renamed = 0
         skipped = {"no link/title": 0, "no date": 0, "too old/future": 0}
         example_date = ""
