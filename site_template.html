@@ -637,8 +637,9 @@ body.page-legal .intro h1 { font-size: clamp(40px, 6vw, 88px); }
 .legal { max-width: 760px; padding-block: 28px 8px; }
 .legal-nav { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-bottom: 22px; border-bottom: 1px solid var(--rule);
   font: 400 13px/1.2 var(--display); letter-spacing: .08em; text-transform: uppercase; }
-.legal-nav a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: 3px; }
-.legal-nav a:hover { border-bottom-color: var(--ink); }
+/* a real underline, not a border drawn under the text (8 Dec 2026, Modern Web Guidance) */
+.legal-nav a { color: var(--ink); text-decoration: underline 1px var(--rule); text-underline-offset: 4px; }
+.legal-nav a:hover { text-decoration-color: var(--ink); }
 .legal article { padding-block: 34px 6px; scroll-margin-top: 12px; }
 .legal article + article { border-top: 1px solid var(--rule); margin-top: 28px; }
 .legal h2 { margin: 0 0 14px; font: 300 34px/1.1 var(--display); color: var(--ink); }
