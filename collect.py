@@ -727,7 +727,8 @@ def main():
     newest_allowed = NOW + timedelta(hours=6)   # ignore articles dated in the future
 
     status = []
-    print(f"Collecting from {len(OUTLETS)} outlets...\n")
+    print(f"Collecting from {len(OUTLETS)} outlets...")
+    print(f"Requests signed (Web Bot Auth): {'yes, key ' + bot_sign.AUTH.keyid[:10] + '...' if bot_sign.AUTH.key else 'no (no key)'}\n")
     local = load_local_articles()
     photos = load_page_images()
     if local and local.get("photos"):
