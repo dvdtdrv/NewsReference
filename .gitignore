@@ -21,3 +21,6 @@ node_modules/
 
 # private notes: kept by David, not public
 permissions/
+
+# the bot's private signing key (make_bot_key.bat): never publish it
+bot_key_PRIVATE.txt

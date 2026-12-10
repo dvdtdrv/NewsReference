@@ -31,6 +31,7 @@ from urllib.parse import urlparse
 
 import requests
 
+import bot_sign
 import headline_watch
 from limits import within
 
@@ -183,7 +184,8 @@ def _probe(link, headers, headlines=None):
     (some sites answer 200 with a "404" page: Novini.bg), or a page that names the front page as its
     own address (og:url / canonical). Only the top of the page is read."""
     try:
-        with requests.get(link, headers=headers, timeout=TIMEOUT, stream=True, allow_redirects=True) as r:
+        with requests.get(link, headers=headers, timeout=TIMEOUT, stream=True, allow_redirects=True,
+                          auth=bot_sign.AUTH) as r:
             status, final = r.status_code, r.url
             raw = b""
             if status == 200:
