@@ -152,6 +152,7 @@ over http(s), not file://.
 - Map „Къде е новината": a tap on a town (dot or the list under the map) opens a window with ALL its stories of the
   last 24 h, most covered first (`ids` per place in hero_data); a tap on one opens it in the list (29 Nov, David).
   In the 4-town list under the map, the town + count open that window, the headline opens its story directly.
+  The town window opens full screen on phones like the outlet window (29 Nov: it looked buggy in the installed app).
   A story counts for a town only if its headline or >= 1/3 of its articles name it (29 Nov; one passing mention put a
   Добрич story under Сливен). Grouping test 29 Nov: a "different regions don't join" rule was NOT adopted (it split
   one-occasion stories like Деня на християнското семейство, which David wants together).
