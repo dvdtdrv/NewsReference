@@ -122,8 +122,10 @@ jobs:
       - name: Collect and group
         env:
           PYTHONUNBUFFERED: "1"     # show each outlet's line as it happens (so a stuck step shows where)
-          # our bot's signing key (bot_sign.py, 10 Dec 2026); while the secret doesn't exist nothing is signed
-          BOT_SIGNING_KEY: ${{ secrets.BOT_SIGNING_KEY }}
+          # our bot's signing key (bot_sign.py, 10 Dec 2026). PAUSED until Cloudflare verifies our bot (David agreed, 10 Dec):
+          # the first signed run (14:13 UTC) got 403 from Mediapool, Offnews and Banker - an unknown seal drew the check.
+          # To turn it back on: remove the "#" in front of the next line.
+          # BOT_SIGNING_KEY: ${{ secrets.BOT_SIGNING_KEY }}
         run: |
           python collect.py
           python group_stories.py
