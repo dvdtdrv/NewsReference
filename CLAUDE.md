@@ -96,6 +96,12 @@ Either way the repo on GitHub is the source of truth: work on main's latest code
    legend on the site; silent changes can signal pressure, so precision beats speed (two looks before recording).
 
 ### Workflows (.github/workflows)
+- Web Bot Auth (10 Dec 2026, waiting for David's setup + Cloudflare's verified-bot review): `bot_sign.py` signs every
+  NewsReferenceBot request (never as_browser ones) with the GitHub secret BOT_SIGNING_KEY (Ed25519 JWK, made once by
+  make_bot_key.bat; bot_key_PRIVATE.txt is gitignored). Public key: Cloudflare Worker nr-bot-key
+  (cloudflare/key_directory_worker.js, same secret) at newsreference.bg/.well-known/http-message-signatures-directory.
+  Goal: if accepted, GitHub may read Blitz/Trud/Marica/BTA/Banker directly (test per outlet). Photos unaffected.
+  No bot section on the site (David, 10 Dec).
 - `update.yml`: collect + group + build + deploy (~every 30 min: started by the PC relay; hourly cron at :37 as backup).
 - `local-fetch.yml`: runs on David's PC (self-hosted runner `david-pc`, C:\Users\david\actions-runner, starts hidden at
   login via start_runner.bat). `fetch_local.py` reads the `local` outlets (bTV, Trud, Blitz, Marica: Cloudflare challenge;

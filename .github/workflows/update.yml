@@ -122,6 +122,8 @@ jobs:
       - name: Collect and group
         env:
           PYTHONUNBUFFERED: "1"     # show each outlet's line as it happens (so a stuck step shows where)
+          # our bot's signing key (bot_sign.py, 10 Dec 2026); while the secret doesn't exist nothing is signed
+          BOT_SIGNING_KEY: ${{ secrets.BOT_SIGNING_KEY }}
         run: |
           python collect.py
           python group_stories.py

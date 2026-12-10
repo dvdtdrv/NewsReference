@@ -20,6 +20,7 @@ from datetime import datetime, timedelta
 
 import requests
 
+import bot_sign
 import collect
 from limits import within
 
@@ -31,7 +32,8 @@ PAUSE = 3               # seconds between pages (or the outlet's crawl-delay, if
 
 def _get(url, limit):
     def read():
-        with requests.get(url, headers=collect.HEADERS, timeout=collect.TIMEOUT, stream=True) as r:
+        with requests.get(url, headers=collect.HEADERS, timeout=collect.TIMEOUT, stream=True,
+                          auth=bot_sign.AUTH) as r:
             if r.status_code != 200:
                 return None
             body = b""
