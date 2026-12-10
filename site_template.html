@@ -613,6 +613,13 @@ body.page-own #outlets, body.page-own #archive, body.page-own #about { border-to
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px 48px; }
 .cols p { margin: 0; max-width: 60ch; color: var(--ink-soft); }
 .cols h3 { margin: 0 0 8px; font: 400 18px/1.2 var(--display); text-transform: uppercase; letter-spacing: .04em; }
+/* „За проекта": our bot's public description (10 Dec 2026) */
+.bot-info { max-width: 75ch; color: var(--ink-soft); }
+.bot-info p { margin: 0 0 10px; }
+.bot-info ul { margin: 0 0 12px; padding-left: 20px; }
+.bot-info li { margin-bottom: 6px; }
+.bot-info code { font-size: .9em; overflow-wrap: anywhere; }
+.bot-info a { color: var(--ink); overflow-wrap: anywhere; }
 /* the footer on every page (12 Nov 2026): what the site is, its pages, the legal pages */
 .foot { margin-top: 48px; background: var(--ink); color: #C9C6D3; }
 .foot a { color: inherit; text-decoration: none; }
@@ -1158,6 +1165,19 @@ details.od-src > .od-case-src, details.od-src > .od-recent { margin-top: 8px; }
         <div><h3>Събиране</h3><p>Четем публичните RSS емисии и новинарските списъци (sitemap) на сайтовете на медиите. Взимаме само заглавието, кратко начало на текста, снимката и връзката към статията, никога целия текст. Спазваме правилата на всеки сайт за автоматизиран достъп.</p></div>
         <div><h3>Групиране</h3><p>Сравняваме заглавията и началото на текстовете. Статии от различни медии за едно и също събитие стават една история. История има, когато поне две медии са писали за нея.</p></div>
         <div><h3>„Не отразиха“</h3><p>Медия се показва като „не отрази“ само ако я следим в момента и имаме нейните публикации отпреди началото на историята. Медиите, които още не следим, никога не се броят.</p></div>
+      </div>
+      <!-- the bot's public description (10 Dec 2026): Cloudflare's verified-bot review reads it; keep it true -->
+      <p class="subhead" id="bot">Програмата ни: NewsReferenceBot</p>
+      <div class="bot-info">
+        <p>Сайтовете на медиите се четат от програма, която се представя като <code>NewsReferenceBot/0.1 (+https://newsreference.bg)</code>. Тя:</p>
+        <ul>
+          <li>чете публичните емисии (RSS) и списъците с новини (sitemap) – обикновено веднъж на 30 минути за всяка медия;</li>
+          <li>отваря отделна статия само за снимката ѝ и за да провери дали е изтрита или със сменено заглавие – няколко пъти през първия месец след публикуването, с пауза между заявките;</li>
+          <li>спазва robots.txt и указаното в него време между заявките (crawl-delay);</li>
+          <li>не заобикаля защити, проверки „дали сте човек“ или платен достъп;</li>
+          <li>подписва заявките си криптографски (Web Bot Auth), за да не може друг да се представи с нейното име. Публичният ключ е на <a href="https://newsreference.bg/.well-known/http-message-signatures-directory">newsreference.bg/.well-known/http-message-signatures-directory</a>.</li>
+        </ul>
+        <p>Ако сте медия и искате програмата да чете сайта ви по-рядко или изобщо да не го чете, пишете на <a href="mailto:newsreference.contact@gmail.com">newsreference.contact@gmail.com</a> или я спрете в robots.txt с <code>User-agent:&nbsp;NewsReferenceBot</code>.</p>
       </div>
     </section>
 

@@ -30,6 +30,7 @@ import requests
 from feeds import OUTLETS
 from versions import Index, collapse, merge
 import link_check
+import bot_sign
 import read_back
 from limits import within
 
@@ -219,7 +220,8 @@ def allowed(url):
     if site not in _robots:
         rp = RobotFileParser()
         try:
-            r = within(TIMEOUT + 10, requests.get, site + "/robots.txt", headers=HEADERS, timeout=TIMEOUT)
+            r = within(TIMEOUT + 10, requests.get, site + "/robots.txt", headers=HEADERS, timeout=TIMEOUT,
+                       auth=bot_sign.AUTH)
             rp.parse(r.text.splitlines() if r.status_code == 200 else [])
         except requests.RequestException:
             rp.parse([])
@@ -262,7 +264,7 @@ def page_image(url, headers):
 def _page_image(url, headers):
     """The photo an article page announces for sharing (og:image), "" if it has none,
     or None if the page refused us or couldn't be reached (then we ask again another time)."""
-    with requests.get(url, headers=headers, timeout=TIMEOUT, stream=True) as r:
+    with requests.get(url, headers=headers, timeout=TIMEOUT, stream=True, auth=bot_sign.AUTH) as r:
         if r.status_code != 200:
             return None
         # Read until the photo tag has passed (some sites, like Novini.bg, put it far down the page,
@@ -629,7 +631,7 @@ def fetch_outlet(outlet, state, cache=None, known=()):
         return [], "blocked", "robots.txt disallows"
     try:
         r = within(90, requests.get, url, headers=BROWSER_HEADERS if outlet.get("as_browser") else HEADERS,
-                   timeout=TIMEOUT)
+                   timeout=TIMEOUT, auth=bot_sign.AUTH)
     except requests.RequestException as e:
         return [], "error", f"could not connect ({type(e).__name__})"
 
