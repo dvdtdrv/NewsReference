@@ -52,7 +52,7 @@ export async function directoryResponse(request, secret, now = Date.now()) {
 export default {
   async fetch(request, env) {
     if (new URL(request.url).pathname !== "/.well-known/http-message-signatures-directory") {
-      return fetch(request); // not ours: the normal site
+      return new Response("Not found", { status: 404 }); // the route covers only the key's address
     }
     if (!env.BOT_SIGNING_KEY) return new Response("key not set up yet", { status: 503 });
     return directoryResponse(request, env.BOT_SIGNING_KEY);
