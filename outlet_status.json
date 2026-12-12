@@ -1,0 +1,362 @@
+[
+ {
+  "outlet": "BTA",
+  "type": "news agency",
+  "method": "feed",
+  "status": "error",
+  "added_this_run": 0,
+  "last_ok": "2026-12-08T03:46:25.465374+00:00",
+  "first_ok": "2026-11-01T00:20:17.786098+00:00",
+  "note": "HTTP 403"
+ },
+ {
+  "outlet": "BNT",
+  "type": "public TV",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 11,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": "1 renamed (headline changed)"
+ },
+ {
+  "outlet": "BNR",
+  "type": "public radio",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 1,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-11-01T00:20:17.786098+00:00",
+  "note": ""
+ },
+ {
+  "outlet": "bTV Novinite",
+  "type": "commercial TV",
+  "method": "feed",
+  "status": "waiting",
+  "added_this_run": 0,
+  "last_ok": "2026-12-12T10:50:45.043295+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": "waiting for David's PC (it reads this outlet; the PC is off or hasn't run yet)"
+ },
+ {
+  "outlet": "Nova",
+  "type": "commercial TV",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 9,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": "1 renamed (headline changed)"
+ },
+ {
+  "outlet": "Dnevnik",
+  "type": "online daily",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 5,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": "1 renamed (headline changed)"
+ },
+ {
+  "outlet": "Capital",
+  "type": "weekly / business",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 0,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": "1 renamed (headline changed)"
+ },
+ {
+  "outlet": "Mediapool",
+  "type": "online, politics",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 3,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": "read back 3 h (1 request)"
+ },
+ {
+  "outlet": "Standart",
+  "type": "daily",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 14,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": "1 renamed (headline changed)"
+ },
+ {
+  "outlet": "24 Chasa",
+  "type": "mass daily",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 26,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": "1 renamed (headline changed)"
+ },
+ {
+  "outlet": "Trud",
+  "type": "mass daily",
+  "method": "sitemap",
+  "status": "waiting",
+  "added_this_run": 0,
+  "last_ok": "2026-12-12T10:50:45.043295+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": "waiting for David's PC (it reads this outlet; the PC is off or hasn't run yet)"
+ },
+ {
+  "outlet": "Sega",
+  "type": "daily",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 5,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": "13 skipped: too old/future; e.g. date 'Fri, 04 Dec 2026 15:33:22 +0200' read as 2026-12-04T13:33"
+ },
+ {
+  "outlet": "Club Z",
+  "type": "online",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 4,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": "1 renamed (headline changed)"
+ },
+ {
+  "outlet": "Dnes.bg",
+  "type": "online portal",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 10,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": ""
+ },
+ {
+  "outlet": "Actualno",
+  "type": "online portal",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 14,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": "read back 3 h (1 request); 1 renamed (headline changed)"
+ },
+ {
+  "outlet": "Fakti",
+  "type": "online portal",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 33,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": "read back 3 h (1 request)"
+ },
+ {
+  "outlet": "Offnews",
+  "type": "online portal",
+  "method": "sitemap",
+  "status": "ok",
+  "added_this_run": 6,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": "1 renamed (headline changed)"
+ },
+ {
+  "outlet": "Blitz",
+  "type": "online portal",
+  "method": "feed",
+  "status": "waiting",
+  "added_this_run": 0,
+  "last_ok": "2026-12-12T10:50:45.043295+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": "waiting for David's PC (it reads this outlet; the PC is off or hasn't run yet)"
+ },
+ {
+  "outlet": "Novini.bg",
+  "type": "online portal",
+  "method": "sitemap",
+  "status": "ok",
+  "added_this_run": 13,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-11-01T00:20:17.786098+00:00",
+  "note": ""
+ },
+ {
+  "outlet": "Dir.bg",
+  "type": "online portal",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 11,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-11-01T00:20:17.786098+00:00",
+  "note": ""
+ },
+ {
+  "outlet": "PIK",
+  "type": "online portal",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 8,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": ""
+ },
+ {
+  "outlet": "Banker",
+  "type": "business",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 5,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": ""
+ },
+ {
+  "outlet": "Pogled.info",
+  "type": "online",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 0,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-10-31T16:16:43.276166+00:00",
+  "note": ""
+ },
+ {
+  "outlet": "Darik",
+  "type": "online portal",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 6,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-11-01T00:20:17.786098+00:00",
+  "note": "1 renamed (headline changed)"
+ },
+ {
+  "outlet": "Focus",
+  "type": "news agency",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 30,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-11-01T00:20:17.786098+00:00",
+  "note": ""
+ },
+ {
+  "outlet": "Vesti.bg",
+  "type": "online portal",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 8,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-11-01T00:20:17.786098+00:00",
+  "note": "2 renamed (headline changed)"
+ },
+ {
+  "outlet": "News.bg",
+  "type": "online portal",
+  "method": "page",
+  "status": "ok",
+  "added_this_run": 13,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-11-01T00:20:17.786098+00:00",
+  "note": "read back 3 h (1 request)"
+ },
+ {
+  "outlet": "BG On Air",
+  "type": "commercial TV",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 9,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-11-01T20:40:22.455480+00:00",
+  "note": ""
+ },
+ {
+  "outlet": "Bloomberg TV",
+  "type": "business TV",
+  "method": "feed",
+  "status": "waiting",
+  "added_this_run": 0,
+  "last_ok": "2026-12-12T10:50:45.043295+00:00",
+  "first_ok": "2026-11-01T20:40:22.455480+00:00",
+  "note": "waiting for David's PC (it reads this outlet; the PC is off or hasn't run yet)"
+ },
+ {
+  "outlet": "Evrocom",
+  "type": "commercial TV",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 4,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-11-01T00:20:17.786098+00:00",
+  "note": "read back 3 h (1 request)"
+ },
+ {
+  "outlet": "Euronews BG",
+  "type": "international",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 4,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-11-01T00:20:17.786098+00:00",
+  "note": ""
+ },
+ {
+  "outlet": "DW",
+  "type": "international",
+  "method": "sitemap",
+  "status": "ok",
+  "added_this_run": 1,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-11-01T00:20:17.786098+00:00",
+  "note": ""
+ },
+ {
+  "outlet": "Boulevard Bulgaria",
+  "type": "online",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 2,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-11-01T00:20:17.786098+00:00",
+  "note": ""
+ },
+ {
+  "outlet": "Svobodna Tochka",
+  "type": "online",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 1,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-11-01T00:20:17.786098+00:00",
+  "note": ""
+ },
+ {
+  "outlet": "Marica",
+  "type": "regional",
+  "method": "feed",
+  "status": "waiting",
+  "added_this_run": 0,
+  "last_ok": "2026-12-12T10:50:45.043295+00:00",
+  "first_ok": "2026-11-02T07:32:44.536010+00:00",
+  "note": "waiting for David's PC (it reads this outlet; the PC is off or hasn't run yet)"
+ },
+ {
+  "outlet": "Moreto.net",
+  "type": "regional",
+  "method": "feed",
+  "status": "ok",
+  "added_this_run": 4,
+  "last_ok": "2026-12-12T13:00:49.148844+00:00",
+  "first_ok": "2026-11-01T00:20:17.786098+00:00",
+  "note": ""
+ }
+]
