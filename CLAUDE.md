@@ -108,6 +108,8 @@ Either way the repo on GitHub is the source of truth: work on main's latest code
   update-news group so timer runs never push it out); only one relay (skips if another non-timer run is waiting).
   Timer 4x/hour = backup (gate: skip if data < 40 min old or an update is waiting). It takes the PC's latest artifact
   if < 75 min old and never waits for the PC; if no PC round is queued/running it queues one (PC relay watchdog).
+  It downloads the PC's successful rounds of the last 3 h (up to 6) and `merge_local.py` joins them: newest round as
+  is + older rounds' "catchup" articles and photos (14 Dec: a deep catch-up was overtaken by the next round and lost).
 - `local-fetch.yml`: runs on David's PC (self-hosted runner `david-pc`, C:\Users\david\actions-runner, starts hidden at
   login via start_runner.bat). `fetch_local.py` reads the `local` outlets (bTV, Trud, Blitz, Marica: Cloudflare challenge;
   Bloomberg TV: own 403 - they refuse GitHub's servers), their due link checks and the photos/link checks of

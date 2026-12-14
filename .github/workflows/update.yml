@@ -134,12 +134,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow local-fetch.yml --status success \
-               --limit 1 --json databaseId -q '.[0].databaseId' 2>/dev/null || true)
-          if [ -n "$id" ]; then
-            gh run download "$id" --repo "$GITHUB_REPOSITORY" -n local-articles -D local_in || true
-          fi
-          if [ -f local_in/local_articles.json ]; then echo "Got the PC's articles (run $id)."; else echo "No articles from the PC."; fi
+          # 14 Dec 2026: the PC's successful rounds of the last 3 hours (up to 6), not just the newest: since the two
+          # relays are separate, two PC rounds can finish between updates (a deep catch-up was lost that way).
+          # merge_local.py joins them (see there).
+          since=$(date -u -d '3 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/local-fetch.yml/runs?status=success&per_page=6" \
+                --jq ".workflow_runs[] | select(.updated_at > \"$since\") | .id" 2>/dev/null || true)
+          for id in $ids; do
+            gh run download "$id" --repo "$GITHUB_REPOSITORY" -n local-articles -D "local_in/$id" || true
+          done
+          mkdir -p local_in
+          python merge_local.py local_in
 
       - name: Collect and group
         env:
