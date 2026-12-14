@@ -1,23 +1,22 @@
 # Runs on David's PC (a "self-hosted runner"), every 30 minutes while the PC is on.
 #
-# The two jobs pass a baton, so the site updates every 30 minutes even when GitHub's own timer
-# runs late: the main run ends by asking the PC for the next round (with a wait, so rounds are
-# ~30 minutes apart), and the PC ends by starting the main run. The main run's hourly timer stays as a backup
-# (it restarts the relay if it ever stops). Only one PC round exists at a time.
+# Since 14 Dec 2026 (David: "the 2 readings not connected") the PC has its OWN relay: each round ends by asking for
+# the next PC round (~30 minutes after this one started). It no longer starts the main run, and the main run
+# (update.yml, which restarts itself) never waits for the PC: it takes the PC's latest articles whenever it runs.
+# If a PC round is cut off and nothing is waiting, the main run puts a new PC round in the queue.
 #
 # Some outlets refuse GitHub's servers but accept a normal Bulgarian internet connection.
-# This job reads only those outlets (marked "local" in feeds.py) and hands the articles to the
-# main "Update News Reference" run, which starts a few minutes later and picks them up.
-# If the PC is off, the main run carries on without these outlets (they show as "waiting").
+# This job reads only those outlets (marked "local" in feeds.py) and hands the articles over as a file
+# ("local-articles"). If the PC is off, the site carries on without these outlets (they show as "waiting").
 
 name: Read blocked outlets on David's PC
 
 on:
-  workflow_dispatch:           # started by the main run (no timer of its own; if the PC is off, the
+  workflow_dispatch:           # started by the previous PC round (no timer of its own; if the PC is off, the
                                # request waits on GitHub and runs as soon as the PC is back)
     inputs:
       wait:
-        description: "Minutes to wait before reading (set by the main run)"
+        description: "Minutes to wait before reading (set by the previous round)"
         required: false
         default: "0"
       deep:
@@ -26,14 +25,14 @@ on:
         default: "0"
 
 permissions:
-  actions: write     # to start the main run when done
+  actions: write     # to ask for the next PC round
   contents: read
 
 # A deep catch-up has its own group (24 Nov 2026): the next regular round used to cancel it after a few minutes.
 # The PC runs one job at a time, so that round now simply waits until the deep catch-up ends.
 concurrency:
   group: ${{ github.event.inputs.deep == '1' && 'local-fetch-deep' || 'local-fetch' }}
-  cancel-in-progress: true
+  cancel-in-progress: false   # 14 Dec 2026: the next round is asked for at the end of this one; it waits its turn
 
 jobs:
   fetch:
@@ -58,6 +57,10 @@ jobs:
           } catch { Write-Host "Could not read the queue time; using the full wait." }
           Write-Host "Waiting $m minutes so updates stay about 30 minutes apart..."
           Start-Sleep -Seconds ($m * 60)
+
+      - name: Note the start time (after the wait, so rounds start about 30 minutes apart)
+        shell: powershell
+        run: '"STARTED=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV'
 
       # 24 Nov 2026: keep Windows awake while the job works (reading, upload, starting the main run; not
       # during the wait, so the PC still sleeps between rounds as before). fetch_local.py alone
@@ -91,23 +94,30 @@ jobs:
           $env:CATCHUP_DEEP = "${{ github.event.inputs.deep }}"            # "1" only when started by hand for a deep catch-up
           & $py fetch_local.py
 
-      - name: Hand the articles to the main run
+      - name: Hand the articles over (the main run takes the latest)
         uses: actions/upload-artifact@v4
         with:
           name: local-articles
           path: local_articles.json
           retention-days: 1
 
-      - name: Start the main run
+      - name: Ask for the next PC round
+        if: ${{ always() && github.event.inputs.deep != '1' }}
         shell: powershell
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $h = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = "application/vnd.github+json" }
+          # Only one PC relay: if another round is already waiting, it carries on and this one asks for nothing.
+          $runs = Invoke-RestMethod -Headers $h -Uri "https://api.github.com/repos/${{ github.repository }}/actions/workflows/local-fetch.yml/runs?per_page=10"
+          $others = @($runs.workflow_runs | Where-Object { $_.id -ne ${{ github.run_id }} -and $_.status -ne "completed" }).Count
+          if ($others -gt 0) { Write-Host "Another PC round is already waiting."; exit 0 }
+          $spent = [math]::Floor(([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() - [long]$env:STARTED) / 60)
+          $wait = [math]::Max(0, 30 - $spent)
           Invoke-RestMethod -Method Post -Headers $h -ContentType "application/json" `
-            -Uri "https://api.github.com/repos/${{ github.repository }}/actions/workflows/update.yml/dispatches" `
-            -Body '{"ref":"main"}'
-          Write-Host "Started 'Update News Reference'."
+            -Uri "https://api.github.com/repos/${{ github.repository }}/actions/workflows/local-fetch.yml/dispatches" `
+            -Body ('{"ref":"main","inputs":{"wait":"' + $wait + '"}}')
+          Write-Host "The next PC round starts in $wait minutes."
 
       - name: Let the PC sleep again
         if: always()
