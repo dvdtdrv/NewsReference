@@ -103,11 +103,16 @@ Either way the repo on GitHub is the source of truth: work on main's latest code
   Goal: if accepted, GitHub may read Blitz/Trud/Marica/BTA/Banker directly (test per outlet). Photos unaffected.
   No bot section on the site (David, 10 Dec). Key page live and checked 10 Dec. Signing PAUSED in update.yml (commented
   env line) until Cloudflare accepts us: the first signed run got 403 from Mediapool, Offnews, Banker (unknown seal).
-- `update.yml`: collect + group + build + deploy (~every 30 min: started by the PC relay; hourly cron at :37 as backup).
+- Two SEPARATE relays since 14 Dec 2026 (David: "the 2 readings not connected"). `update.yml`: collect + group + build +
+  deploy; each run ends by starting the next (input wait = 30 - minutes spent; the gate job sleeps it, outside the
+  update-news group so timer runs never push it out); only one relay (skips if another non-timer run is waiting).
+  Timer 4x/hour = backup (gate: skip if data < 40 min old or an update is waiting). It takes the PC's latest artifact
+  if < 75 min old and never waits for the PC; if no PC round is queued/running it queues one (PC relay watchdog).
 - `local-fetch.yml`: runs on David's PC (self-hosted runner `david-pc`, C:\Users\david\actions-runner, starts hidden at
   login via start_runner.bat). `fetch_local.py` reads the `local` outlets (bTV, Trud, Blitz, Marica: Cloudflare challenge;
   Bloomberg TV: own 403 - they refuse GitHub's servers), their due link checks and the photos/link checks of
-  `photos_on_pc` outlets (BG On Air, Euronews BG), uploads an artifact, dispatches update.yml. Used if < 75 min old.
+  `photos_on_pc` outlets (BG On Air, Euronews BG), uploads an artifact, asks for its own next round (wait 30 - spent;
+  cancel-in-progress false). Used if < 75 min old.
   When the PC is off, the feeds are too short to cover the gap: `catchup.py` (23 Nov) reads back the last 24 h each
   round (Marica 72 h, its sitemap reaches ~3 days): Marica + Blitz from their Google News sitemaps (headlines included, 1 request); bTV + Bloomberg TV from sitemaps
   without headlines, opening <= 10 missed article pages per outlet per round, 5 s apart, only links not in GitHub's
