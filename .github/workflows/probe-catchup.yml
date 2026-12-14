@@ -4,6 +4,7 @@
 # (probe_catchup.txt / .json, a download on the run's page). Changes nothing. Takes ~5 minutes.
 # check = btv-pages (23 Nov): probe_btv_pages.py instead, bTV's section pages (<= 13 requests, 5 s apart).
 # check = btv-article (29 Nov): probe_btv_article.py, why bTV's article pages give catch-up no headline/date (2 requests).
+# check = bta (14 Dec): probe_bta.py, does BTA's feed answer the PC (1 request)?
 
 name: Check catch-up sources of the PC outlets
 
@@ -11,11 +12,11 @@ on:
   workflow_dispatch:
     inputs:
       check:
-        description: "catchup = every PC outlet's sitemaps/feeds; btv-pages = how far back bTV's section pages reach; btv-article = one bTV article page"
+        description: "catchup = every PC outlet's sitemaps/feeds; btv-pages = how far back bTV's section pages reach; btv-article = one bTV article page; bta = BTA's feed once"
         required: true
         default: "catchup"
         type: choice
-        options: [catchup, btv-pages, btv-article]
+        options: [catchup, btv-pages, btv-article, bta]
 
 permissions:
   contents: read
@@ -39,6 +40,7 @@ jobs:
           & $py -m pip install -q -r requirements.txt
           if ("${{ github.event.inputs.check }}" -eq "btv-pages") { & $py probe_btv_pages.py }
           elseif ("${{ github.event.inputs.check }}" -eq "btv-article") { & $py probe_btv_article.py }
+          elseif ("${{ github.event.inputs.check }}" -eq "bta") { & $py probe_bta.py }
           else { & $py probe_catchup.py }
 
       - name: Hand back the result
@@ -51,5 +53,6 @@ jobs:
             probe_catchup.json
             probe_btv_pages.json
             probe_btv_article.json
+            probe_bta.json
           if-no-files-found: ignore
           retention-days: 14
