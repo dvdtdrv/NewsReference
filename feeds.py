@@ -106,9 +106,10 @@ OUTLETS = [
     # sends the photos and does the deleted-articles check (photos_on_pc), like Euronews BG
     {"name": "BG On Air", "domain": "bgonair.bg", "type": "commercial TV",
      "feed": "https://www.bgonair.bg/rss/news", "photos_on_pc": True},
-    {"name": "Bloomberg TV", "local": True, "domain": "bloombergtv.bg", "type": "business TV",
-     "feed": "https://www.bloombergtv.bg/rss/news",
-     "catchup": {"sitemap": "https://www.bloombergtv.bg/sitemap/sitemap-1.xml", "headlines": False}},
+    # 2 Jan 2027: Bloomberg TV answers GitHub's servers again (probe-outlets.yml: feed + article page 200), so GitHub
+    # reads it every round and the PC no longer does (it was "local" with a sitemap catch-up since Nov 2026)
+    {"name": "Bloomberg TV", "domain": "bloombergtv.bg", "type": "business TV",
+     "feed": "https://www.bloombergtv.bg/rss/news"},
     {"name": "Evrocom", "domain": "eurocom.bg", "type": "commercial TV",
      "feed": "https://eurocom.bg/feed/",
      "read_back": {"pages": "https://eurocom.bg/feed/?paged={n}", "max": 12}},
