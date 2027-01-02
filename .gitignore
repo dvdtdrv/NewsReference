@@ -24,3 +24,6 @@ permissions/
 
 # the bot's private signing key (make_bot_key.bat): never publish it
 bot_key_PRIVATE.txt
+
+# Project instructions for Claude live in the private repo dvdtdrv/NR-private (David, 2 Jan 2027)
+CLAUDE.md
